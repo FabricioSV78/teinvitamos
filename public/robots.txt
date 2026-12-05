@@ -1,0 +1,6 @@
+User-agent: WhatsApp
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: *
+Allow: /
