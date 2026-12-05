@@ -89,12 +89,14 @@ const shareImage = new URL(sharing.image, pageUrl ?? Astro.url);
         <footer class="closing" id="despedida" aria-label={closing.label}>
           <img src={closing.photo.src} width={closing.photo.width} height={closing.photo.height}
             alt={closing.photo.alt} loading="lazy" decoding="async" />
-          <Corners corners={['tl', 'tr', 'bl', 'br']} />
-          <div class="closing-content" data-reveal>
-            <p class="eyebrow">{closing.label}</p>
-            <p class="closing-note">{closing.text}</p>
-            <p class="script-name">{names}</p>
-            <time class="closing-date" datetime={event.date}>{fullDate}</time>
+          <div class="closing-caption">
+            <Corners />
+            <div class="closing-content" data-reveal>
+              <p class="eyebrow">{closing.label}</p>
+              <p class="closing-note">{closing.text}</p>
+              <p class="script-name">{names}</p>
+              <time class="closing-date" datetime={event.date}>{fullDate}</time>
+            </div>
           </div>
         </footer>
       )}

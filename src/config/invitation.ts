@@ -204,7 +204,7 @@ export const invitation = {
   closing: {
     label: 'Gracias por acompañarnos',
     text: 'Cuando recordemos este día, también recordaremos la alegría de haberlos tenido cerca.',
-    photo: { src: '/fotos/final.webp', width: 1440, height: 960, alt: 'La pareja sonríe en un jardín al atardecer.' },
+    photo: { src: '/fotos/cierre.webp', width: 864, height: 754, alt: 'Rodrigo y Jhanet sonríen sentados juntos.' },
   },
   music: {
     enabled: true,
