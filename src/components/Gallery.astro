@@ -12,7 +12,6 @@ const { label, title, photos, expand, dialogTitle, close, previous, next } = inv
     {photos.map(({ src, alt }) => (
       <a class="photo-tile" href={src} aria-label={`${expand}. ${alt}`} data-gallery-photo>
         <img src={src} alt={alt} width="508" height="508" loading="lazy" decoding="async" />
-        <span class="photo-expand"><Icon name="expand" /></span>
       </a>
     ))}
   </div>

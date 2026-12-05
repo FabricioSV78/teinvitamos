@@ -1,15 +1,12 @@
 type PaymentMethod = {
-  label: string;
-  kind: 'wallet' | 'bank';
   holder: string;
-  institution?: string;
   enabled?: boolean;
   fields: { label: string; value: string; copyValue: string }[];
 };
 
 const couple = { first: 'Rodrigo', second: 'Jhanet' };
 
-export const names = `${couple.first} y ${couple.second}`;
+export const names = `${couple.first} & ${couple.second}`;
 export const initials = [couple.first.charAt(0), couple.second.charAt(0)];
 
 export const invitation = {
@@ -80,7 +77,7 @@ export const invitation = {
   ceremony: {
     title: 'Ceremonia civil',
     introduction: 'Acompáñennos a dar el sí.',
-    venue: 'Municipalidad de Lima',
+    venue: 'Municipalidad Metropolitana de Lima',
     detail: 'Sede Jesús María',
     address: 'Av. 6 de Agosto 856',
     district: 'Jesús María, Lima',
@@ -95,12 +92,12 @@ export const invitation = {
     title: 'Recepción',
     introduction: 'Después de la ceremonia, brindemos juntos.',
     date: '2027-01-22T18:00:00-05:00',
-    venue: 'Casa Olivo',
+    venue: 'Salón de Espejos del Reserclub',
     detail: '',
-    address: 'Av. San Felipe 520',
-    district: 'Jesús María, Lima',
-    maps: 'https://www.google.com/maps/search/?api=1&query=Avenida%20San%20Felipe%20520%2C%20Jes%C3%BAs%20Mar%C3%ADa%2C%20Lima',
-    note: 'Ubicación de demostración',
+    address: 'Calle Diego Medina 395',
+    district: 'Pueblo Libre',
+    maps: 'https://www.google.com/maps/search/?api=1&query=Calle%20Diego%20Medina%20395%2C%20Pueblo%20Libre%2C%20Lima',
+    note: '',
     photo: {
       src: '/fotos/recepcion-referencial.webp', width: 900, height: 600,
       alt: 'Mesas de recepción con manteles marfil, velas y arreglos blancos en un jardín.',
@@ -132,7 +129,7 @@ export const invitation = {
     attire: {
       src: '/fotos/vestimenta-formal.webp', width: 640, height: 426,
       alt: 'Ilustración de un vestido de noche verde oliva y un terno oscuro con corbata.',
-      ladies: { label: 'Damas', text: 'Vestido largo o midi elegante.' },
+      ladies: { label: 'Damas', text: 'Vestido' },
       gentlemen: { label: 'Caballeros', text: 'Terno, camisa y zapatos formales.' },
     },
     paletteLabel: 'Colores sugeridos',
@@ -149,32 +146,25 @@ export const invitation = {
     ],
   },
   gifts: {
-    title: 'Un detalle con cariño',
-    text: 'Celebrar juntos es nuestro mejor regalo. Si desean tener un detalle, lo recibiremos con mucho cariño.',
-    demo: true,
+    title: 'Nuestra luna de miel',
+    text: [
+      'El mejor regalo para nosotros es contar con tu presencia en este día tan importante.',
+      'Si deseas tener un detalle con nosotros, nos encantaría que nos ayudaras a hacer realidad nuestra luna de miel soñada.',
+    ],
+    thanks: 'Gracias por ser parte de nuestra historia.',
+    demo: false,
     demoNote: 'Datos ficticios de demostración. Los números de ejemplo están inhabilitados para pagos.',
-    holderLabel: 'Titular',
+    holderLabel: 'A nombre de',
     methods: [
       {
-        label: 'Yape',
-        kind: 'wallet',
-        holder: 'Jhanet Ejemplo',
-        fields: [{ label: 'Teléfono', value: '000 000 000', copyValue: '000000000' }],
+        holder: 'Jhanet Arana',
+        fields: [{ label: 'Yape', value: '943 631 988', copyValue: '943631988' }],
       },
       {
-        label: 'Plin',
-        kind: 'wallet',
-        holder: 'Rodrigo Ejemplo',
-        fields: [{ label: 'Teléfono', value: '000 000 001', copyValue: '000000001' }],
-      },
-      {
-        label: 'Cuenta bancaria',
-        kind: 'bank',
-        holder: 'Rodrigo Ejemplo',
-        institution: 'Banco de ejemplo',
+        holder: 'Jhanet Arana',
         fields: [
-          { label: 'Cuenta en soles', value: '000-0000000000-0', copyValue: '00000000000000' },
-          { label: 'CCI', value: '000-000-000000000000-00', copyValue: '00000000000000000000' },
+          { label: 'Cuenta BCP en soles', value: '19107948828017', copyValue: '19107948828017' },
+          { label: 'Cuenta interbancaria (CCI)', value: '00219110794882801756', copyValue: '00219110794882801756' },
         ],
       },
     ] as PaymentMethod[],
@@ -185,18 +175,14 @@ export const invitation = {
   rsvp: {
     title: 'Confirmar asistencia',
     text: 'Cuéntanos si podrás acompañarnos ese día.',
-    deadline: '2027-01-15T23:59:00-05:00',
+    deadline: '2026-12-20T23:59:00-05:00',
     deadlineLabel: 'Confirma hasta el',
-    demo: true,
-    whatsapp: '',
-    maxGuests: 8,
+    demo: false,
+    whatsapp: '51943631988',
     nameLabel: 'Nombre completo',
     attendanceLabel: '¿Podrás acompañarnos?',
     yes: 'Sí, allí estaré',
     no: 'No podré asistir',
-    companionsLabel: 'Acompañantes',
-    removeCompanion: 'Quitar acompañante',
-    addCompanion: 'Agregar acompañante',
     messageLabel: 'Mensaje para los novios (opcional)',
     submitLabel: 'Confirmar por WhatsApp',
     demoSubmitLabel: 'Previsualizar mensaje',
@@ -206,13 +192,12 @@ export const invitation = {
     unavailable: 'La confirmación por WhatsApp estará disponible próximamente.',
     noScript: 'Activa JavaScript para usar el formulario.',
     message: {
-      greeting: `Hola, ${names}.`,
+      greeting: `Hola, ${couple.first} y ${couple.second}.`,
       heading: 'Confirmación de asistencia',
       name: 'Nombre',
       attendance: 'Asistencia',
       yes: 'Sí',
       no: 'No',
-      total: 'Total de asistentes',
       note: 'Mensaje',
     },
   },
@@ -247,6 +232,17 @@ export function formatDate(date: string) {
 }
 
 export const fullDate = formatDate(invitation.event.date);
+const eventDate = new Date(invitation.event.date);
+export const eventWeekday = new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone }).format(eventDate);
+export const eventNumericDate = new Intl.DateTimeFormat(locale, {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  timeZone,
+}).formatToParts(eventDate)
+  .filter(({ type }) => type !== 'literal')
+  .map(({ value }) => value)
+  .join(' · ');
 
 export function eventTime(date: string) {
   return timeFormatter.format(new Date(date));

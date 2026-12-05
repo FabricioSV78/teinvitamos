@@ -165,33 +165,12 @@ if (gifts && giftStatus) {
 
 const rsvpForm = document.querySelector<HTMLFormElement>('#rsvp-form');
 const rsvpFields = rsvpForm?.querySelector<HTMLFieldSetElement>('#rsvp-fields');
-const guestCount = rsvpForm?.querySelector<HTMLOutputElement>('#guest-count');
-const guestCountGroup = rsvpForm?.querySelector<HTMLElement>('#rsvp-guest-count');
-const removeCompanion = guestCountGroup?.querySelector<HTMLButtonElement>('[data-remove-companion]');
-const addCompanion = guestCountGroup?.querySelector<HTMLButtonElement>('[data-add-companion]');
 const preview = document.querySelector<HTMLDialogElement>('#rsvp-preview');
 const previewText = preview?.querySelector('#rsvp-preview-text');
 
-if (rsvpForm?.dataset.messageLabels && rsvpFields && guestCount && guestCountGroup && removeCompanion && addCompanion) {
+if (rsvpForm?.dataset.messageLabels && rsvpFields) {
   const labels: typeof invitation.rsvp.message = JSON.parse(rsvpForm.dataset.messageLabels);
-  const maxCompanions = Number(guestCountGroup.dataset.maxCompanions);
-  const updateGuestCount = (count: number) => {
-    const companions = Math.min(maxCompanions, Math.max(0, count));
-    if (guestCount.value !== String(companions)) guestCount.value = String(companions);
-    removeCompanion.disabled = companions === 0;
-    addCompanion.disabled = companions === maxCompanions;
-  };
-  const updateAttendance = () => {
-    const attends = new FormData(rsvpForm).get('attendance') === 'yes';
-    guestCountGroup.hidden = !attends;
-    updateGuestCount(Number(guestCount.value));
-  };
-  removeCompanion.addEventListener('click', () => updateGuestCount(Number(guestCount.value) - 1));
-  addCompanion.addEventListener('click', () => updateGuestCount(Number(guestCount.value) + 1));
   rsvpFields.disabled = false;
-  updateAttendance();
-  rsvpForm.addEventListener('change', updateAttendance);
-  rsvpForm.addEventListener('reset', () => window.requestAnimationFrame(updateAttendance));
   rsvpForm.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!rsvpForm.reportValidity()) return;
@@ -206,7 +185,6 @@ if (rsvpForm?.dataset.messageLabels && rsvpFields && guestCount && guestCountGro
       '',
       `${labels.name}: ${name}`,
       `${labels.attendance}: ${attends ? labels.yes : labels.no}`,
-      `${labels.total}: ${attends ? 1 + Number(guestCount.value) : 0}`,
       ...(note ? [`${labels.note}: ${note}`] : []),
     ].join('\n');
 

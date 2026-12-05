@@ -1,5 +1,5 @@
 ---
-import { invitation, names, fullDate } from '../config/invitation';
+import { eventNumericDate, eventWeekday, fullDate, invitation, names } from '../config/invitation';
 import Corners from './Corners.astro';
 import Icon from './Icon.astro';
 
@@ -20,7 +20,11 @@ const { cover, event } = invitation;
       <img src={cover.portrait.src} width={cover.portrait.width} height={cover.portrait.height}
         alt={cover.portrait.alt} fetchpriority="low" decoding="async" />
     </div>
-    <time class="cover-date" datetime={event.date}>{fullDate}</time>
+    <time class="cover-date" datetime={event.date}>
+      <span class="cover-date-weekday">{eventWeekday}</span>
+      <span class="cover-date-number" aria-hidden="true">{eventNumericDate}</span>
+      <span class="sr-only">{fullDate}</span>
+    </time>
   </div>
   {nextSection && (
     <a class="cover-scroll" href={`#${nextSection}`}>

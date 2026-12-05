@@ -6,7 +6,6 @@ import SectionHeading from './SectionHeading.astro';
 const { rsvp } = invitation;
 const whatsapp = rsvp.whatsapp.replace(/[\s()+-]/g, '');
 const ready = rsvp.demo || /^[1-9]\d{7,14}$/.test(whatsapp);
-const maxCompanions = Math.max(0, Math.floor(rsvp.maxGuests) - 1);
 ---
 <section class="section rsvp" id="confirmacion" aria-labelledby="rsvp-title">
   <Corners corners={['tl', 'br']} />
@@ -31,19 +30,6 @@ const maxCompanions = Math.max(0, Math.floor(rsvp.maxGuests) - 1);
             <label><input type="radio" name="attendance" value="yes" required /> {rsvp.yes}</label>
             <label><input type="radio" name="attendance" value="no" required /> {rsvp.no}</label>
           </fieldset>
-          <div id="rsvp-guest-count" class="guest-counter" role="group" aria-labelledby="guest-count-label"
-            data-max-companions={maxCompanions} hidden>
-            <span class="form-label" id="guest-count-label">{rsvp.companionsLabel}</span>
-            <div class="guest-counter-controls">
-              <button type="button" class="guest-counter-step" data-remove-companion aria-label={rsvp.removeCompanion} disabled>
-                <span aria-hidden="true">−</span>
-              </button>
-              <output id="guest-count" aria-labelledby="guest-count-label" aria-live="polite">0</output>
-              <button type="button" class="guest-counter-step" data-add-companion aria-label={rsvp.addCompanion} disabled={maxCompanions === 0}>
-                <span aria-hidden="true">+</span>
-              </button>
-            </div>
-          </div>
           <label class="form-label" for="guest-message">{rsvp.messageLabel}</label>
           <textarea id="guest-message" name="message" rows="3" maxlength="500"></textarea>
           <button type="submit" class="button button--filled">{rsvp.demo ? rsvp.demoSubmitLabel : rsvp.submitLabel}</button>
