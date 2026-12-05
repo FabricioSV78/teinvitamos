@@ -1,0 +1,32 @@
+---
+import { invitation } from '../config/invitation';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+const { label, title, photos, expand, dialogTitle, close, previous, next } = invitation.gallery;
+---
+<section class="section gallery" id="galeria" aria-labelledby="gallery-title">
+  <div class="section-content" data-reveal>
+    <SectionHeading id="gallery-title" title={title} label={label} />
+  </div>
+  <div class="photo-grid" data-reveal>
+    {photos.map(({ src, alt }) => (
+      <a class="photo-tile" href={src} aria-label={`${expand}. ${alt}`} data-gallery-photo>
+        <img src={src} alt={alt} width="508" height="508" loading="lazy" decoding="async" />
+        <span class="photo-expand"><Icon name="expand" /></span>
+      </a>
+    ))}
+  </div>
+  <dialog class="lightbox" id="lightbox" aria-label={dialogTitle}>
+    <button type="button" class="dialog-close icon-button" data-gallery-close aria-label={close} autofocus>
+      <Icon name="close" />
+    </button>
+    <figure>
+      <img class="lightbox-photo" alt="" width="508" height="508" />
+      <figcaption class="lightbox-caption"><span data-gallery-caption></span><span data-gallery-index></span></figcaption>
+    </figure>
+    <div class="lightbox-controls">
+      <button type="button" class="icon-button" data-gallery-prev aria-label={previous}><Icon name="left" /></button>
+      <button type="button" class="icon-button" data-gallery-next aria-label={next}><Icon name="right" /></button>
+    </div>
+  </dialog>
+</section>

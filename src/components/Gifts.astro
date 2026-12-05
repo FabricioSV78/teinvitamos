@@ -1,0 +1,51 @@
+---
+import { invitation } from '../config/invitation';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+
+const { gifts } = invitation;
+const methods = gifts.methods.filter(({ enabled, fields }) => enabled !== false && fields.length > 0);
+---
+<section class="section gifts" id="regalos" aria-labelledby="gifts-title"
+  data-copied={gifts.copied} data-copy-failed={gifts.copyFailed}>
+  <div class="section-content" data-reveal>
+    <div class="event-emblem"><Icon name="gift" /></div>
+    <SectionHeading id="gifts-title" title={gifts.title} />
+    <p class="section-copy">{gifts.text}</p>
+    {methods.length > 0 && (
+      <>
+        {gifts.demo && <p class="gift-demo">{gifts.demoNote}</p>}
+        <div class="gift-methods">
+          {methods.map(({ label, kind, holder, institution, fields }, index) => (
+            <details name="gift-method" open={index === 0} class="gift-method">
+              <summary>
+                <Icon name={kind} />
+                <span>{label}</span>
+                <Icon name="chevron" />
+              </summary>
+              <div class="gift-method-body">
+                {institution && <p class="gift-institution">{institution}</p>}
+                <p class="gift-holder">{gifts.holderLabel} <strong>{holder}</strong></p>
+                <dl class="gift-details">
+                  {fields.map(({ label: fieldLabel, value, copyValue }) => (
+                    <div>
+                      <dt>{fieldLabel}</dt>
+                      <dd>
+                        <span>{value}</span>
+                        <button type="button" class="button" data-copy={copyValue}
+                          aria-label={`${gifts.copy} ${fieldLabel} de ${label}`} hidden>
+                          <Icon name="copy" />{gifts.copy}
+                        </button>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </details>
+          ))}
+        </div>
+        <p class="gift-status" role="status"></p>
+      </>
+    )}
+  </div>
+</section>

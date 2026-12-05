@@ -1,0 +1,37 @@
+---
+import { invitation } from '../config/invitation';
+import SectionHeading from './SectionHeading.astro';
+
+const { dress } = invitation;
+const { attire } = dress;
+const palettes = [
+  { label: dress.paletteLabel, colors: dress.palette },
+  { label: dress.reservedLabel, colors: dress.reserved },
+];
+---
+<section class="section dress" id="vestimenta" aria-labelledby="dress-title">
+  <div class="section-content" data-reveal>
+    <SectionHeading id="dress-title" title={dress.title} label={dress.label} />
+    <p class="section-copy">{dress.text}</p>
+    <figure class="dress-figure">
+      <img src={attire.src} alt={attire.alt} width={attire.width} height={attire.height} loading="lazy" decoding="async" />
+      <figcaption>
+        {[attire.ladies, attire.gentlemen].map(({ label, text }) => (
+          <div><h3>{label}</h3><p>{text}</p></div>
+        ))}
+      </figcaption>
+    </figure>
+    <div class="dress-palettes">
+      {palettes.filter(({ colors }) => colors.length > 0).map(({ label, colors }) => (
+        <div>
+          <h3>{label}</h3>
+          <ul class="palette" role="list">
+            {colors.map(({ color, name }) => (
+              <li><span class="swatch" style={`--swatch: ${color}`} aria-hidden="true"></span>{name}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

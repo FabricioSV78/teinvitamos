@@ -1,0 +1,31 @@
+---
+import { invitation, names, fullDate } from '../config/invitation';
+import Corners from './Corners.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  nextSection?: string;
+}
+const { nextSection } = Astro.props;
+const { cover, event } = invitation;
+---
+<header class="cover" id="portada">
+  <img class="cover-photo" src={cover.photo.src} srcset={cover.photo.srcset} sizes="(min-width: 42rem) 40rem, 100vw"
+    width={cover.photo.width} height={cover.photo.height} alt="" fetchpriority="high" decoding="async" />
+  <Corners />
+  <div class="cover-content">
+    <p class="cover-announcement">{cover.announcement}</p>
+    <h1 class="script-name" id="titulo-invitacion" tabindex="-1">{names}</h1>
+    <div class="cover-portrait">
+      <img src={cover.portrait.src} width={cover.portrait.width} height={cover.portrait.height}
+        alt={cover.portrait.alt} fetchpriority="low" decoding="async" />
+    </div>
+    <time class="cover-date" datetime={event.date}>{fullDate}</time>
+  </div>
+  {nextSection && (
+    <a class="cover-scroll" href={`#${nextSection}`}>
+      <span>{cover.scrollLabel}</span>
+      <Icon name="chevron" />
+    </a>
+  )}
+</header>

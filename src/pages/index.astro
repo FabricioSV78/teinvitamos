@@ -1,0 +1,116 @@
+---
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-600-italic.css';
+import '@fontsource/pinyon-script/latin-400.css';
+import '../styles/invitation.css';
+import Artwork from '../components/Artwork.astro';
+import Corners from '../components/Corners.astro';
+import Cover from '../components/Cover.astro';
+import Welcome from '../components/Welcome.astro';
+import Countdown from '../components/Countdown.astro';
+import EventDetails from '../components/EventDetails.astro';
+import Gallery from '../components/Gallery.astro';
+import DressCode from '../components/DressCode.astro';
+import Gifts from '../components/Gifts.astro';
+import Icon from '../components/Icon.astro';
+import PhotoInterlude from '../components/PhotoInterlude.astro';
+import Rsvp from '../components/Rsvp.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { invitation, names, fullDate } from '../config/invitation';
+
+const { sections, dedication, interludes, closing, music, sharing, event } = invitation;
+const nextSection =
+  (sections.dedication && 'dedicatoria') ||
+  (sections.countdown && 'cuenta-regresiva') ||
+  (interludes.afterCountdown.enabled && 'juntos') ||
+  (sections.ceremony && 'ceremonia') ||
+  (sections.reception && 'recepcion') ||
+  (sections.gallery && 'galeria') ||
+  (sections.dress && 'vestimenta') ||
+  (sections.gifts && 'regalos') ||
+  (interludes.beforeRsvp.enabled && 'atardecer') ||
+  (sections.rsvp && 'confirmacion') ||
+  (sections.closing && 'despedida') ||
+  undefined;
+const pageUrl = Astro.site;
+const shareImage = new URL(sharing.image, pageUrl ?? Astro.url);
+---
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#4d503e" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="description" content={sharing.description} />
+    <title>{sharing.title}</title>
+    <link rel="icon" href="/flor.svg" type="image/svg+xml" />
+    {pageUrl && <link rel="canonical" href={pageUrl} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content={sharing.title} />
+    <meta property="og:description" content={sharing.description} />
+    {pageUrl && <meta property="og:url" content={pageUrl} />}
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={sharing.imageAlt} />
+  </head>
+  <body>
+    <Artwork />
+    <main id="invitacion" tabindex="-1">
+      {sections.cover ? <Cover nextSection={nextSection} /> : <h1 class="sr-only">{names}</h1>}
+      {sections.dedication && (
+        <section class="section dedication" id="dedicatoria" aria-labelledby="dedication-title">
+          <div class="section-content" data-reveal>
+            <svg class="sprig sprig--accent" aria-hidden="true"><use href="#olive-sprig" /></svg>
+            <SectionHeading id="dedication-title" title={dedication.title} label={dedication.label} />
+            <p class="section-copy">{dedication.text}</p>
+          </div>
+        </section>
+      )}
+      {sections.countdown && <Countdown />}
+      {interludes.afterCountdown.enabled && <PhotoInterlude id="juntos" {...interludes.afterCountdown} />}
+      {(sections.ceremony || sections.reception) && (
+        <div class="section schedule">
+          {sections.ceremony && <EventDetails kind="ceremony" />}
+          {sections.reception && <EventDetails kind="reception" />}
+        </div>
+      )}
+      {sections.gallery && <Gallery />}
+      {sections.dress && <DressCode />}
+      {sections.gifts && <Gifts />}
+      {interludes.beforeRsvp.enabled && <PhotoInterlude id="atardecer" photo={interludes.beforeRsvp.photo} inset />}
+      {sections.rsvp && <Rsvp />}
+      {sections.closing && (
+        <footer class="closing" id="despedida" aria-label={closing.label}>
+          <img src={closing.photo.src} width={closing.photo.width} height={closing.photo.height}
+            alt={closing.photo.alt} loading="lazy" decoding="async" />
+          <Corners corners={['tl', 'tr', 'bl', 'br']} />
+          <div class="closing-content" data-reveal>
+            <p class="eyebrow">{closing.label}</p>
+            <p class="closing-note">{closing.text}</p>
+            <p class="script-name">{names}</p>
+            <time class="closing-date" datetime={event.date}>{fullDate}</time>
+          </div>
+        </footer>
+      )}
+    </main>
+    {sections.welcome && <Welcome />}
+    {music.enabled && (
+      <>
+        <audio id="wedding-music" src={music.src} preload="none" loop aria-label={music.title}></audio>
+        <button type="button" class="music-control icon-button" id="music-control"
+          aria-label={music.play} title={music.play} data-play={music.play} data-pause={music.pause} data-error={music.error} hidden>
+          <span data-music-play><Icon name="music" /></span><span data-music-pause hidden><Icon name="pause" /></span>
+        </button>
+        <p id="music-status" class="sr-only" role="status"></p>
+      </>
+    )}
+    <script>
+      import '../scripts/invitation';
+    </script>
+  </body>
+</html>

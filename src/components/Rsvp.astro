@@ -1,0 +1,65 @@
+---
+import { invitation, fullDate, formatDate } from '../config/invitation';
+import Corners from './Corners.astro';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+const { rsvp } = invitation;
+const whatsapp = rsvp.whatsapp.replace(/[\s()+-]/g, '');
+const ready = rsvp.demo || /^[1-9]\d{7,14}$/.test(whatsapp);
+const maxCompanions = Math.max(0, Math.floor(rsvp.maxGuests) - 1);
+---
+<section class="section rsvp" id="confirmacion" aria-labelledby="rsvp-title">
+  <Corners corners={['tl', 'br']} />
+  <div class="section-content" data-reveal>
+    <SectionHeading id="rsvp-title" title={rsvp.title} />
+    <p class="section-copy">{rsvp.text}</p>
+    {rsvp.deadline && (
+      <p class="rsvp-deadline">
+        <Icon name="calendar" />
+        <span>{rsvp.deadlineLabel} <time datetime={rsvp.deadline}>{formatDate(rsvp.deadline)}</time></span>
+      </p>
+    )}
+    {ready ? (
+      <form id="rsvp-form" data-demo={rsvp.demo} data-whatsapp={rsvp.demo ? undefined : whatsapp}
+        data-message-labels={JSON.stringify(rsvp.message)} data-wedding-date={fullDate}>
+        <fieldset id="rsvp-fields" disabled>
+          <legend class="sr-only">{rsvp.title}</legend>
+          <label class="form-label" for="guest-name">{rsvp.nameLabel}</label>
+          <input id="guest-name" name="guestName" type="text" autocomplete="name" maxlength="100" pattern={String.raw`.*\S.*`} required />
+          <fieldset class="attendance-options">
+            <legend class="form-label">{rsvp.attendanceLabel}</legend>
+            <label><input type="radio" name="attendance" value="yes" required /> {rsvp.yes}</label>
+            <label><input type="radio" name="attendance" value="no" required /> {rsvp.no}</label>
+          </fieldset>
+          <div id="rsvp-guest-count" class="guest-counter" role="group" aria-labelledby="guest-count-label"
+            data-max-companions={maxCompanions} hidden>
+            <span class="form-label" id="guest-count-label">{rsvp.companionsLabel}</span>
+            <div class="guest-counter-controls">
+              <button type="button" class="guest-counter-step" data-remove-companion aria-label={rsvp.removeCompanion} disabled>
+                <span aria-hidden="true">−</span>
+              </button>
+              <output id="guest-count" aria-labelledby="guest-count-label" aria-live="polite">0</output>
+              <button type="button" class="guest-counter-step" data-add-companion aria-label={rsvp.addCompanion} disabled={maxCompanions === 0}>
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
+          </div>
+          <label class="form-label" for="guest-message">{rsvp.messageLabel}</label>
+          <textarea id="guest-message" name="message" rows="3" maxlength="500"></textarea>
+          <button type="submit" class="button button--filled">{rsvp.demo ? rsvp.demoSubmitLabel : rsvp.submitLabel}</button>
+        </fieldset>
+        {rsvp.demo && <p class="form-note">{rsvp.demoNote}</p>}
+        <noscript><p class="form-note">{rsvp.noScript}</p></noscript>
+      </form>
+    ) : <p class="form-note">{rsvp.unavailable}</p>}
+  </div>
+  {ready && rsvp.demo && (
+    <dialog class="rsvp-preview" id="rsvp-preview" aria-labelledby="preview-title">
+      <form method="dialog">
+        <button class="dialog-close icon-button" aria-label={rsvp.previewClose} autofocus><Icon name="close" /></button>
+      </form>
+      <h3 id="preview-title">{rsvp.previewTitle}</h3>
+      <p id="rsvp-preview-text"></p>
+    </dialog>
+  )}
+</section>

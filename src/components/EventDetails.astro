@@ -1,0 +1,40 @@
+---
+import { invitation, eventTime, formatDate } from '../config/invitation';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  kind: 'ceremony' | 'reception';
+}
+const { kind } = Astro.props;
+const isCeremony = kind === 'ceremony';
+const event = invitation[kind];
+const date = isCeremony ? invitation.event.date : invitation.reception.date;
+const id = isCeremony ? 'ceremonia' : 'recepcion';
+const { photo } = event;
+---
+<section class:list={['event-details', { 'event-details--reception': !isCeremony }]} id={id} aria-labelledby={`${id}-title`} data-reveal>
+  <div class="event-heading">
+    <div class="event-emblem"><Icon name={isCeremony ? 'rings' : 'glasses'} /></div>
+    <SectionHeading id={`${id}-title`} title={event.title} />
+    <p class="event-intro">{event.introduction}</p>
+  </div>
+  <figure class="event-photo">
+    <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+    {photo.credit && <figcaption>{photo.credit}</figcaption>}
+  </figure>
+  <div class="event-info">
+    <p class="event-venue">{event.venue}</p>
+    <time class="event-time" datetime={date}>{formatDate(date)} <span aria-hidden="true">·</span> {eventTime(date)}</time>
+    <address>
+      {event.detail && <span>{event.detail}</span>}
+      <span>{event.address}</span>
+      <span>{event.district}</span>
+    </address>
+    {'note' in event && event.note && <p class="event-note">{event.note}</p>}
+    <a class="button" href={event.maps} target="_blank" rel="noopener noreferrer"
+      aria-label={`${invitation.locationButton} · ${event.title} (${invitation.newTab})`}>
+      <Icon name="pin" />{invitation.locationButton}
+    </a>
+  </div>
+</section>

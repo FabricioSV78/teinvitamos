@@ -1,0 +1,21 @@
+---
+import { invitation, initials, names, fullDate } from '../config/invitation';
+import Corners from './Corners.astro';
+const { cover, welcome, sections } = invitation;
+---
+<dialog id="bienvenida" class:list={['welcome', { 'welcome--standalone': !sections.cover }]} aria-labelledby="welcome-title">
+  {!sections.cover && (
+    <img class="cover-photo" src={cover.photo.src} srcset={cover.photo.srcset} sizes="(min-width: 42rem) 40rem, 100vw"
+      width={cover.photo.width} height={cover.photo.height} alt="" fetchpriority="high" />
+  )}
+  <Corners />
+  <div class="welcome-letter">
+    <p id="welcome-title" class="eyebrow">{welcome.label}</p>
+    <div class="monogram" role="img" aria-label={names}>
+      <span>{initials[0]}</span><span class="monogram-amp">&amp;</span><span>{initials[1]}</span>
+    </div>
+    <svg class="sprig" aria-hidden="true"><use href="#olive-sprig" /></svg>
+    <p class="welcome-date">{fullDate}</p>
+    <button type="button" class="button button--filled" data-open-invitation autofocus>{welcome.button}</button>
+  </div>
+</dialog>

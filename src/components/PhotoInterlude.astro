@@ -1,0 +1,13 @@
+---
+interface Props {
+  id: string;
+  photo: { src: string; width: number; height: number; alt: string };
+  caption?: string;
+  inset?: boolean;
+}
+const { id, photo, caption, inset = false } = Astro.props;
+---
+<figure id={id} class:list={['photo-interlude', { 'photo-interlude--inset': inset }]}>
+  <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

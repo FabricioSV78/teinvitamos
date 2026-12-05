@@ -1,0 +1,11 @@
+---
+interface Props {
+  corners?: ('tl' | 'tr' | 'bl' | 'br')[];
+}
+const { corners = ['tl', 'tr', 'bl', 'br'] } = Astro.props;
+---
+<div class="corners" aria-hidden="true">
+  {corners.map((corner) => (
+    <svg class:list={['corner', `corner--${corner}`]}><use href="#floral-corner" /></svg>
+  ))}
+</div>

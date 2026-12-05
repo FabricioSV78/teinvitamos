@@ -1,0 +1,26 @@
+---
+import { invitation, fullDate } from '../config/invitation';
+import Corners from './Corners.astro';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+const { countdown, event } = invitation;
+---
+<section class="section countdown" id="cuenta-regresiva" aria-labelledby="countdown-title" data-date={event.date}>
+  <Corners corners={['tl', 'br']} />
+  <div class="section-content" data-reveal>
+    <SectionHeading id="countdown-title" title={countdown.title} />
+    <time class="countdown-date" datetime={event.date}>{fullDate}</time>
+    <dl class="countdown-numbers" hidden>
+      {countdown.units.map((unit) => (
+        <div>
+          <dt>{unit}</dt>
+          <dd data-count>00</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="countdown-finished" hidden>{countdown.finished}</p>
+    <a class="button countdown-calendar" href="/boda-civil.ics" download>
+      <Icon name="calendar" />{countdown.calendar.label}
+    </a>
+  </div>
+</section>
