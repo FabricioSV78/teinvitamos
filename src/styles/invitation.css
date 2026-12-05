@@ -142,14 +142,14 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 12%;
+  object-position: center 80%;
   filter: saturate(.86) sepia(.1) brightness(.96);
 }
 @supports (mask-composite: intersect) {
   .cover-portrait {
     mask-image:
       linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent),
-      linear-gradient(180deg, transparent, #000 19%, #000 74%, transparent);
+      linear-gradient(180deg, transparent, #000 19%, #000 80%, transparent);
     mask-composite: intersect;
   }
 }
@@ -278,8 +278,15 @@ main {
   line-height: 1.37;
   text-wrap: pretty;
 }
-.dedication .section-title { max-width: 24rem; margin-inline: auto; }
-.sprig--accent { margin-bottom: .9rem; }
+.dedication .sprig { display: block; margin: 0 auto .8rem; }
+.dedication .section-title { font-style: italic; font-weight: 600; }
+.dedication-announcement { margin-top: .68rem; }
+.dedication .section-copy {
+  line-height: 1.26;
+  font-style: italic;
+  font-weight: 600;
+  text-wrap: balance;
+}
 
 .countdown {
   background: linear-gradient(120deg, #424736, #555943);
@@ -555,7 +562,11 @@ main {
   min-height: clamp(33rem, 121cqi, 43rem);
   padding: 11rem 1.2rem clamp(3.7rem, 12cqi, 5.8rem);
 }
-.closing > img { object-position: 51% 45%; }
+.closing > img {
+  height: min(100%, 124cqi, 36rem);
+  object-position: 78% center;
+  mask-image: linear-gradient(#000 65%, transparent);
+}
 .closing::before { background: linear-gradient(180deg, #1e211c38, #22231609 32%, #242519c9 64%, #23241afa 92%); }
 .closing .corners { --corner-size: min(26cqi, 7.8rem); }
 .closing-content { position: relative; z-index: 2; }
@@ -619,7 +630,6 @@ html:has(.welcome[open]) .music-control { visibility: hidden; }
   .cover.is-entering .cover-portrait { animation: cover-fade-in 980ms ease-in-out 280ms backwards; }
   .cover.is-entering .cover-date { animation-delay: 350ms; }
   .cover.is-entering .cover-scroll { animation-delay: 420ms; }
-  .sprig--accent { animation: sway 5s ease-in-out 2; transform-origin: 22% 80%; }
   .welcome[open] .welcome-letter { animation: reveal 470ms ease-out both; }
   .welcome[open].is-opening .welcome-letter { animation: none; }
 }
@@ -634,7 +644,6 @@ html:has(.welcome[open]) .music-control { visibility: hidden; }
 }
 @keyframes cover-fade-in { from { opacity: 0; } }
 @keyframes drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(.2rem); } }
-@keyframes sway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }

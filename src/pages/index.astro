@@ -17,9 +17,9 @@ import Icon from '../components/Icon.astro';
 import PhotoInterlude from '../components/PhotoInterlude.astro';
 import Rsvp from '../components/Rsvp.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import { invitation, names, fullDate } from '../config/invitation';
+import { fullDate, invitation, names } from '../config/invitation';
 
-const { sections, dedication, interludes, closing, music, sharing, event } = invitation;
+const { sections, cover, dedication, interludes, closing, music, sharing, event } = invitation;
 const nextSection =
   (sections.dedication && 'dedicatoria') ||
   (sections.countdown && 'cuenta-regresiva') ||
@@ -65,8 +65,9 @@ const shareImage = new URL(sharing.image, pageUrl ?? Astro.url);
       {sections.dedication && (
         <section class="section dedication" id="dedicatoria" aria-labelledby="dedication-title">
           <div class="section-content" data-reveal>
-            <svg class="sprig sprig--accent" aria-hidden="true"><use href="#olive-sprig" /></svg>
-            <SectionHeading id="dedication-title" title={dedication.title} label={dedication.label} />
+            <svg class="sprig" aria-hidden="true"><use href="#olive-sprig" /></svg>
+            <SectionHeading id="dedication-title" title={names} />
+            <p class="eyebrow dedication-announcement">{cover.announcement}</p>
             <p class="section-copy">{dedication.text}</p>
           </div>
         </section>

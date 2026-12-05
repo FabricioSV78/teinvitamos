@@ -5,6 +5,7 @@ type PaymentMethod = {
 };
 
 const couple = { first: 'Rodrigo', second: 'Jhanet' };
+const announcement = '¡Nos casamos!';
 
 export const names = `${couple.first} & ${couple.second}`;
 export const initials = [couple.first.charAt(0), couple.second.charAt(0)];
@@ -22,7 +23,7 @@ export const invitation = {
     countdown: true,
     ceremony: true,
     reception: true,
-    gallery: true,
+    gallery: false,
     dress: true,
     gifts: true,
     rsvp: true,
@@ -33,7 +34,7 @@ export const invitation = {
     button: 'Abrir invitación',
   },
   cover: {
-    announcement: '¡Nos casamos!',
+    announcement,
     photo: {
       src: '/fotos/orquideas.webp',
       srcset: '/fotos/orquideas-560.webp 560w, /fotos/orquideas.webp 1060w',
@@ -41,17 +42,16 @@ export const invitation = {
       height: 1484,
     },
     portrait: {
-      src: '/fotos/risas.webp',
-      width: 508,
-      height: 508,
-      alt: 'Rodrigo y Jhanet ríen juntos bajo las ramas de un olivo.',
+      src: '/fotos/portada.webp',
+      srcset: '/fotos/portada-768.webp 768w, /fotos/portada.webp 1200w',
+      width: 1200,
+      height: 800,
+      alt: 'La pareja sonríe con gafas de sol frente a una fachada de piedra.',
     },
     scrollLabel: 'Continuar leyendo',
   },
   dedication: {
-    label: 'Con mucho cariño',
-    title: 'El comienzo de nuestro para siempre',
-    text: 'Hay momentos que se vuelven inolvidables cuando los compartimos con quienes más queremos. Nos hará muy felices que nos acompañen a dar el sí y a celebrar el comienzo de esta nueva etapa.',
+    text: 'Después de tantos momentos compartidos, queremos celebrar un nuevo capítulo de nuestra historia contigo.',
   },
   countdown: {
     title: 'Nos vemos en…',
@@ -65,12 +65,12 @@ export const invitation = {
   },
   interludes: {
     afterCountdown: {
-      enabled: true,
+      enabled: false,
       photo: { src: '/fotos/juntos-en-el-jardin.webp', width: 960, height: 640, alt: 'Los novios caminan juntos por un jardín de olivos y flores blancas.' },
       caption: 'De la mano, como hasta hoy.',
     },
     beforeRsvp: {
-      enabled: true,
+      enabled: false,
       photo: { src: '/fotos/atardecer.webp', width: 508, height: 508, alt: 'Los novios contemplan el atardecer bajo un arco florido.' },
     },
   },
@@ -83,8 +83,8 @@ export const invitation = {
     district: 'Jesús María, Lima',
     maps: 'https://www.google.com/maps/search/?api=1&query=Avenida%206%20de%20Agosto%20856%2C%20Jes%C3%BAs%20Mar%C3%ADa%2C%20Lima',
     photo: {
-      src: '/fotos/ceremonia-referencial.webp', width: 900, height: 600,
-      alt: 'Salón civil con sillas de madera, luz natural y flores blancas.',
+      src: '/fotos/ceremonia-referencial.webp', width: 1200, height: 800,
+      alt: 'Patio con arcos, jardines y una fuente azul.',
       credit: 'Imagen referencial',
     },
   },
@@ -99,8 +99,8 @@ export const invitation = {
     maps: 'https://www.google.com/maps/search/?api=1&query=Calle%20Diego%20Medina%20395%2C%20Pueblo%20Libre%2C%20Lima',
     note: '',
     photo: {
-      src: '/fotos/recepcion-referencial.webp', width: 900, height: 600,
-      alt: 'Mesas de recepción con manteles marfil, velas y arreglos blancos en un jardín.',
+      src: '/fotos/recepcion-referencial.webp', width: 1200, height: 800,
+      alt: 'Salón de recepción con manteles marfil, flores blancas, velas y lámparas doradas.',
       credit: 'Imagen referencial',
     },
   },
@@ -204,21 +204,21 @@ export const invitation = {
   closing: {
     label: 'Gracias por acompañarnos',
     text: 'Cuando recordemos este día, también recordaremos la alegría de haberlos tenido cerca.',
-    photo: { src: '/fotos/un-momento-juntos.webp', width: 960, height: 640, alt: 'Los novios se abrazan al atardecer junto a un muro de piedra.' },
+    photo: { src: '/fotos/final.webp', width: 1440, height: 960, alt: 'La pareja sonríe en un jardín al atardecer.' },
   },
   music: {
     enabled: true,
-    src: '/audio/casate-conmigo.mp3',
-    title: 'Cásate Conmigo · Silvestre Dangond y Nicky Jam',
+    src: '/audio/bailando-bachata.mp3',
+    title: 'Bailando Bachata · Chayanne',
     play: 'Activar música',
     pause: 'Pausar música',
     error: 'No se pudo reproducir la música. Inténtalo de nuevo.',
   },
   sharing: {
-    title: `${names} · Boda civil`,
-    description: 'Acompáñanos a celebrar nuestra boda civil.',
-    image: '/fotos/compartir.jpg',
-    imageAlt: 'Orquídeas blancas y follaje verde frente al mar.',
+    title: `${names} · ${announcement}`,
+    description: 'Acompáñanos a celebrar uno de los días más especiales de nuestras vidas.',
+    image: '/fotos/compartir-boda.jpg',
+    imageAlt: `Invitación de ${names} en papel marfil, con orquídeas y anillos de boda.`,
   },
 };
 

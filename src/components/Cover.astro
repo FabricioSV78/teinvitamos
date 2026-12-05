@@ -17,7 +17,8 @@ const { cover, event } = invitation;
     <p class="cover-announcement">{cover.announcement}</p>
     <h1 class="script-name" id="titulo-invitacion" tabindex="-1">{names}</h1>
     <div class="cover-portrait">
-      <img src={cover.portrait.src} width={cover.portrait.width} height={cover.portrait.height}
+      <img src={cover.portrait.src} srcset={cover.portrait.srcset} sizes="(min-width: 36.5rem) 35rem, 96vw"
+        width={cover.portrait.width} height={cover.portrait.height}
         alt={cover.portrait.alt} fetchpriority="low" decoding="async" />
     </div>
     <time class="cover-date" datetime={event.date}>
